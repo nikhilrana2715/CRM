@@ -1,0 +1,148 @@
+@import '@fontsource-variable/figtree';
+@import 'tailwindcss';
+
+/*
+ * Design tokens v2.0, MRS Bearings brand. Neutrals are warm greys, and ink is the logo's charcoal.
+ * Primary is a slightly deepened step of the logo red (#E31E24), for lower glare and AA contrast.
+ * The logo itself always keeps its exact colors. Components use only these tokens, never raw hex.
+ */
+@theme static {
+  --color-*: initial;
+  --color-app: #f1efec;
+  --color-sidebar: #e7e4df;
+  --color-surface: #f8f7f4;
+  --color-surface-muted: #ece9e4;
+  --color-line: #dcd8d2;
+  --color-line-strong: #8b857d;
+
+  --color-ink: #2b2a29;
+  --color-ink-soft: #5b5751;
+
+  --color-primary: #cf1f26;
+  --color-primary-hover: #b01a20;
+  --color-primary-ink: #a8181e;
+  --color-primary-tint: #f7e4e2;
+  --color-on-primary: #fdfcfb;
+
+  --color-blue: #8298b2;
+  --color-blue-ink: #4a6280;
+  --color-blue-tint: #e4eaf1;
+  --color-teal-ink: #1f6b62;
+  --color-teal-tint: #ddedea;
+  --color-warm: #c18d72;
+  --color-warm-ink: #7e4f36;
+  --color-warm-tint: #f2e6df;
+
+  --color-success: #5f9678;
+  --color-success-ink: #3d6b51;
+  --color-success-tint: #e2ede5;
+  --color-warning: #c69a52;
+  --color-warning-ink: #7a5a1e;
+  --color-warning-tint: #f3ead8;
+  --color-danger: #a64552;
+  --color-danger-ink: #7a1f2b;
+  --color-danger-strong: #7a1f2b;
+  --color-danger-tint: #f3e3e4;
+
+  /* Fixed categorical order, validated with dataviz validate_palette.js against --color-surface. */
+  --color-chart-1: #128c78;
+  --color-chart-2: #b08237;
+  --color-chart-3: #4b79c4;
+  --color-chart-4: #cf1f26;
+
+  --text-*: initial;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-md: 16px;
+  --text-md--line-height: 24px;
+  --text-lg: 20px;
+  --text-lg--line-height: 28px;
+  --text-xl: 28px;
+  --text-xl--line-height: 36px;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-chip: 6px;
+
+  --shadow-card: 0 1px 2px rgb(43 42 41 / 0.05);
+  --shadow-float: 0 8px 28px rgb(43 42 41 / 0.16);
+
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--color-app);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary-hover);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button'],
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-primary-tint);
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+}
+.anim-fade {
+  animation: fade-in 140ms ease-out;
+}
+.anim-slide {
+  animation: slide-in 180ms ease-out;
+}
+.anim-pop {
+  animation: pop-in 120ms ease-out;
+}
