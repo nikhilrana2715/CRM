@@ -17,6 +17,7 @@ Design direction: low-glare and calm, using the MRS brand: warm greys, logo char
 
 ## Where things are
 
+- GitHub: https://github.com/nikhilrana2715/CRM (branch `main`, Apache 2.0 licence from the repo's initial commit). Root `README.md` is the repo front page.
 - `CRM_Application_A_to_Z_Roadmap.md`: full requirements (Hindi/English).
 - `docs/DESIGN_SYSTEM.md`: product brief, tokens, contrast results, component names, do/don't, changelog.
 - `frontend/`: the app. Run with `cd frontend && npm run dev`, then open http://localhost:5173. Demo password: `demo1234`.
@@ -55,7 +56,6 @@ Not done:
 - Backend, database, real auth, real file storage. Roadmap sections 9 to 11, and the next big step.
 - Automated tests in the repo (Vitest, Testing Library, Playwright; roadmap section 13).
 - Figma files; UAT with real users.
-- Git: `git init` has not been run, and nothing is committed.
 - Figma motion work: the user invoked `/figma:figma-use-motion` in session 2 without saying what to animate, so nothing was made. Ask them.
 - Editable pipeline stages (shown read-only in Settings, because they need the backend).
 - Timezone and currency settings save, but screens always show INR and browser-local time.
@@ -70,3 +70,7 @@ User asked: create this file and keep chat information in it; read the CRM roadm
 ### Session 2 (2026-11-07)
 
 User asked: rebrand for MRS Bearings Private Limited, use the supplied logo, name the CRM Manager Shilpa Gohil, and make a how-to-use document with screenshots. All done: design system v2.0, bearing-industry demo data (`DB_VERSION` 2), and the user guide with 42 annotated screenshots, tested by driving the app in Chromium. Also fixed the collapsed sidebar icons and "1 deals".
+
+### Session 3 (2026-11-27)
+
+User asked: read this file and run the app (ran on port 5174, since 5173 was held by an old node process); push the project to GitHub with the MD files. Done: `git init`, root `.gitignore`, `.gitattributes` and `README.md` added, committed on top of the repo's initial commit (kept its LICENSE), and pushed to `main`.
